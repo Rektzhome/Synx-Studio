@@ -569,13 +569,13 @@ const SettingsPanel: React.FC<{ settings: AppSettings; setSettings: React.Dispat
                 {k: 'lockBackground', l: 'Keep BG', icon: ImageIcon}, 
                 {k: 'lockPose', l: 'Keep Pose', icon: Activity}
             ].map((item: any) => (
-                <div key={item.k} onClick={() => update(item.k, !settings[item.k])} 
-                    className={`flex items-center justify-between p-2 cursor-pointer group border-2 border-black transition-all ${settings[item.k] ? 'bg-[#CCFF00]' : 'bg-white grayscale opacity-70'}`}>
+                <div key={item.k} onClick={() => update(item.k as keyof AppSettings, !settings[item.k as keyof AppSettings])} 
+                    className={`flex items-center justify-between p-2 cursor-pointer group border-2 border-black transition-all ${settings[item.k as keyof AppSettings] ? 'bg-[#CCFF00]' : 'bg-white grayscale opacity-70'}`}>
                     <div className="flex items-center gap-2">
                         <item.icon size={14} className="text-black" />
                         <span className="text-[10px] font-bold uppercase text-black font-archivo">{item.l}</span>
                     </div>
-                    <div className={`w-3 h-3 border-2 border-black ${settings[item.k] ? 'bg-black' : 'bg-white'}`} />
+                    <div className={`w-3 h-3 border-2 border-black ${settings[item.k as keyof AppSettings] ? 'bg-black' : 'bg-white'}`} />
                 </div>
             ))}
          </div>
